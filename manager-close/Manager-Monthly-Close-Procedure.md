@@ -1,6 +1,6 @@
 # SHAmory, Inc. — Monthly Close in Manager.io
 
-**Established during the July 2026 parallel run and updated after the August and September 2026 closes. Every step below reflects something that actually came up — the order and the warnings exist for a reason.**
+**Established during the July 2026 parallel run and updated after the August, September and October 2026 closes. Every step below reflects something that actually came up — the order and the warnings exist for a reason.**
 
 ---
 
@@ -188,6 +188,10 @@ Repeat for the Receipts tab.
 | NV DEPT OF TAX | 6300 Federal/State Tax/Filing Fees |
 | HARVARD BUSINESS | 6300 Federal/State Tax/Filing Fees (registered agent) |
 | AIRBNB | 6363 Travel - Hotels |
+| VERCEL | 6183 Office expenses - Software & apps (first seen Oct 2026) |
+| GODADDY | 6183 Office expenses - Software & apps (first seen Oct 2026) |
+| RESEND | 6183 Office expenses - Software & apps (first seen Oct 2026) |
+| SUPABASE | 6183 Office expenses - Software & apps (first seen Oct 2026) |
 
 **Handled by hand, not by rule:**
 - Shareholder loan deposits → 2305 (Step 4e)
@@ -236,6 +240,8 @@ Net effect is identical; the money routes through 1105 instead of hitting the ba
 Get the month-end BTC balance of each wallet and the month-end BTC price; compute USD value and the unrealized gain or loss per account against Manager's balance. Sanity check: each wallet's "Per Manager" value ÷ BTC balance should give the same prior month-end price. If only USD balances are given, check that every wallet with no activity rose or fell by the same percentage (September 2026: +6.378%).
 
 **Post any real bitcoin activity first** (e.g. the Lightning sales Receipt into 1050), then revalue against the updated balance. Otherwise the sales get booked as gain. September 2026: 1050 = 1,484.44 + 49.74 sales = 1,534.18; 9/30 value 1,632.89; gain 98.71.
+
+**Make sure the month-end wallet balance includes sats received that month.** October 2026: the 10/31 note had 1050 at 1,513.33, which was the old BTC quantity at the new price. The CryptoMachine invoice sats (0.00148599 BTC, settled 10/21 and still at OpenNode) were missing, and leaving them out would have booked 115.08 of sales proceeds as a loss. The correct value was 1,628.40. Check: if a wallet received sales and still moved by exactly the same % as the wallets with no activity, its balance is stale. The Unchained vault statements (1020, 1040, 1055, 1065) give BTC quantity and the month-end reference price.
 
 **This cannot be one journal entry.** All bitcoin accounts are bank accounts. It becomes one Receipt (gain) or Payment (loss) per wallet.
 
@@ -313,15 +319,15 @@ Dated in the month booked so the 7/31 Manager-to-QBO tie-out stays intact.
 
 ---
 
-## Carry forward to October 2026
+## Carry forward to November 2026
 
-September 2026 closed 10/23/2026. All Step 9 checks passed; see `months/2026-09/close-2026-09.md`.
+October 2026 closed 11/18/2026. All Step 9 checks passed; see `months/2026-10/close-2026-10.md`. November opening balances are in `months/2026-11/opening-balances.csv`.
 
-- BlueVine "SHAMORY, TRANSFER" **$20.31** → Receipt to **1105** (clears September's Stripe receivable). 1105 at 9/30/2026 = $20.31.
-- Early-October card payments already in the US Bank downloads: **3188 (2040) $332.00** and **7398 (2060) $36.00**. Pair them with BlueVine as transfers, using the BlueVine date.
-- AmEx LOC payment ~10/8: $247.84 → **$233.34 to 2310 / $14.50 to 6205** (charges #3096499 8 of 12, #3189901 4 of 12; confirm on the 10/17 statement). 2310 should end October at **$1,658.98 − 233.34 = $1,425.64**.
-- BlueVine "Interest earned in September 2026" (if any) → 4500 Interest Earned.
-- 9/30/2026 balances to open October: BlueVine 2,100.79; Cash & cash equivalents 103,779.86; Inventory 17,766.76; 2200 13.17; 2310 1,658.98.
+- Stripe still holds the **$20.31** (no October payout). When BlueVine shows "SHAMORY, TRANSFER" $20.31, post it as a Receipt to **1105**. 1105 at 10/31/2026 = $20.31.
+- AmEx LOC payment ~11/9: $247.84 → **$233.34 to 2310 / $14.50 to 6205** (charges #3096499 9 of 12, #3189901 6 of 12; confirm on the 11/17 statement). 2310 should end November at **$1,425.64 − 233.34 = $1,192.30**.
+- Card payments due in November (pair each with BlueVine as a transfer): 0312 (2015) $92.00 by 11/10, AmEx (2007) $52.00 by 11/16, 3188 (2040) $350.00 by 11/22, 7398 (2060) $36.00 by 11/22.
+- 1050 OpenNode holds **0.02102783 BTC** (includes the October CryptoMachine sats). Value the 11/30 balance from that quantity.
+- 10/31/2026 balances to open November: BlueVine 1,412.79; Cash & cash equivalents 93,634.66; Inventory 17,749.00; 2200 13.17; 2310 1,425.64.
 
 ---
 
