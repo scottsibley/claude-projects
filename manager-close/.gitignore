@@ -1,0 +1,4 @@
+# Bank statements, close files and plans: financial data, never committed.
+months/
+.DS_Store
+__pycache__/
