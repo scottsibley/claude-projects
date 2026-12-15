@@ -51,7 +51,11 @@ def parse_date(s):
 def parse_csv(path, code, notes):
     """BlueVine and BofA CSVs. Handles BofA's summary preamble and card column if present."""
     lines = path.read_text(encoding="utf-8-sig").splitlines()
-    start = next(i for i, l in enumerate(lines) if re.match(r'"?(Date|Posted Date|Posting Date)"?,', l))
+    # The header is the first row with a date column anywhere in it (the full BofA
+    # export starts its header with "CardHolder Name", after a summary preamble).
+    date_names = {"Date", "Posted Date", "Posting Date"}
+    start = next(i for i, l in enumerate(lines)
+                 if date_names & {c.strip() for c in next(csv.reader([l]), [])})
     if start:
         notes.append(f"{path.name}: skipped {start} preamble row(s)")
     reader = csv.DictReader(lines[start:])

@@ -1,6 +1,6 @@
 # SHAmory, Inc. — Monthly Close in Manager.io
 
-**Established during the July 2026 parallel run and updated after the August, September and October 2026 closes. Every step below reflects something that actually came up — the order and the warnings exist for a reason.**
+**Established during the July 2026 parallel run and updated after the August, September, October and November 2026 closes. Every step below reflects something that actually came up — the order and the warnings exist for a reason.**
 
 ---
 
@@ -192,11 +192,14 @@ Repeat for the Receipts tab.
 | GODADDY | 6183 Office expenses - Software & apps (first seen Oct 2026) |
 | RESEND | 6183 Office expenses - Software & apps (first seen Oct 2026) |
 | SUPABASE | 6183 Office expenses - Software & apps (first seen Oct 2026) |
+| FACEBK | 6000 Advertising & Marketing (Facebook ads; account created Nov 2026) |
+| ROLLO | 6270 Shipping & postage (BlueVine; first seen Nov 2026) |
 
 **Handled by hand, not by rule:**
 - Shareholder loan deposits → 2305 (Step 4e)
 - Stripe payouts into BlueVine ("SHAMORY, TRANSFER") → **1105** (Step 6)
 - BlueVine "Interest earned in [month]" → Interest Earned (first seen 9/1/2026)
+- Card refunds and credits (e.g. the 11/9/2026 AmEx Airbnb credit, 1,803.28) → Receipt into the card, against **the account the original charge used** (6363 for Airbnb), so the expense reverses
 
 ---
 
@@ -267,9 +270,13 @@ Inventory Write-offs → New Inventory Write-off:
 - Date: month-end
 - Description: e.g. "August COGS Website"
 - One line per SKU (e.g. BK-GNB Goodnight Bitcoin Book, BK-MON If You Give a Monster a Bitcoin Book) with the **quantity sold as a positive number**
-- Allocation → Account: the matching COGS account (5000 Website, 5010 Conference, 5040 Other, 5050 Amazon, 5080 Wholesale)
+- Allocation → Account: the matching COGS account (5000 Website, 5010 Conference, 5040 Other, 5050 Amazon, 5070 Samples & Giveaways, 5080 Wholesale)
 
-Gift certificates are not inventory — no write-off unless physical product shipped.
+Giveaways get their own write-off to **5070** (November 2026: 16 each of GM-CARD, BK-GNB, BK-MON, BK-SAT = 110.48).
+
+Gift certificates are not inventory — no write-off unless physical product shipped. Spare parts with no inventory item (e.g. replacement dice) get no write-off; the sale stays in revenue.
+
+**Consignment / invoice sales** (PubKey, CryptoMachine) are booked in the month the money arrives, to 4040 Sales - Other, with COGS to 5080.
 
 Manager computes COGS at FIFO cost automatically.
 
@@ -319,15 +326,23 @@ Dated in the month booked so the 7/31 Manager-to-QBO tie-out stays intact.
 
 ---
 
-## Carry forward to November 2026
+## Carry forward to December 2026
 
-October 2026 closed 11/18/2026. All Step 9 checks passed; see `months/2026-10/close-2026-10.md`. November opening balances are in `months/2026-11/opening-balances.csv`.
+November 2026 closed 12/15/2026. All Step 9 checks passed; see `months/2026-11/close-2026-11.md`. December opening balances are in `months/2026-12/opening-balances.csv`. **December is the year-end close**, so the "Year-end additions" below apply.
 
-- Stripe still holds the **$20.31** (no October payout). When BlueVine shows "SHAMORY, TRANSFER" $20.31, post it as a Receipt to **1105**. 1105 at 10/31/2026 = $20.31.
-- AmEx LOC payment ~11/9: $247.84 → **$233.34 to 2310 / $14.50 to 6205** (charges #3096499 9 of 12, #3189901 6 of 12; confirm on the 11/17 statement). 2310 should end November at **$1,425.64 − 233.34 = $1,192.30**.
-- Card payments due in November (pair each with BlueVine as a transfer): 0312 (2015) $92.00 by 11/10, AmEx (2007) $52.00 by 11/16, 3188 (2040) $350.00 by 11/22, 7398 (2060) $36.00 by 11/22.
-- 1050 OpenNode holds **0.02102783 BTC** (includes the October CryptoMachine sats). Value the 11/30 balance from that quantity.
-- 10/31/2026 balances to open November: BlueVine 1,412.79; Cash & cash equivalents 93,634.66; Inventory 17,749.00; 2200 13.17; 2310 1,425.64.
+- **Stripe holds $253.17** ($20.31 from October + $232.86 net November activity, including the PubKey $175.93). There have been no payouts since August. When BlueVine shows "SHAMORY, TRANSFER", post it as a Receipt to **1105**. 1105 at 11/30/2026 = $253.17.
+- **AmEx LOC payment ~12/8** (due 12/08): $247.84 → **$233.34 to 2310 / $14.50 to 6205** (#3096499 charge 10 of 12, #3189901 charge 7 of 12; confirm on the 12/17 statement). 2310 should end December at **$1,192.30 − 233.34 = $958.96**.
+- **Card payments for the December statements** (pair each with BlueVine as a transfer, at the BlueVine date):
+  - 0312 (2015): $92.00 due 12/10. The 12/13 qfx ledger already reflects it.
+  - 3188 (2040): $319.00 due 12/22.
+  - 7398 (2060): $35.00 due 12/22. The 12/13 qfx ledger already reflects it.
+  - AmEx (2007): the $35.00 minimum due 12/16 was paid 11/25 and is already posted (T5, November).
+  - BofA 5787 (2025): the 11/19 statement's $16.13 was paid 11/20 (T4, November). The next statement (~12/19) should show $14.25 (X Corp 8.00 + WooCommerce 6.25).
+- 1050 OpenNode holds **0.02102783 BTC**, unchanged since October. Value the 12/31 balance from that quantity unless OpenNode shows activity.
+- Use the BTC month-end reference price on the Unchained vault statements. 11/30/2026 price: 59,523.48.
+- **New in November:** account **6000 Advertising & Marketing** (Facebook ads), mappings for FACEBK and ROLLO, 5070 for giveaways, and refunds booked against the original account. All are in the tables above.
+- **Raw downloads:** the US Bank .qfx files keep old month names (e.g. "Sept 2026") but held November data. The prep script ignores file names, so this is fine. The BofA 5787 CSV came as the full export again, and `prep_statements.py` handles that now.
+- 11/30/2026 balances to open December: BlueVine 620.82; Cash & cash equivalents 66,651.33; Inventory 17,567.72; 1105 253.17; 2200 13.17; 2310 1,192.30.
 
 ---
 
